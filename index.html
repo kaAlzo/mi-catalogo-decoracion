@@ -443,6 +443,50 @@
       boton.rel = "noopener";
     });
 
+    
+// Selección de colores y actualización del mensaje de WhatsApp
+document.querySelectorAll(".producto").forEach(function(producto) {
+  const opciones = producto.querySelectorAll(".color-opcion");
+  const textoColor = producto.querySelector(".color-elegido");
+  const botonWhatsApp = producto.querySelector(".pedir");
+
+  if (!opciones.length) return;
+
+  function actualizarPedido(color) {
+    const nombreProducto = botonWhatsApp.dataset.producto;
+    const mensaje = "Hola, me interesa el producto: " +
+      nombreProducto + ". Color elegido: " + color;
+
+    botonWhatsApp.href = "https://wa.me/" + numeroWhatsApp +
+      "?text=" + encodeURIComponent(mensaje);
+
+    botonWhatsApp.target = "_blank";
+    botonWhatsApp.rel = "noopener";
+  }
+
+  opciones.forEach(function(opcion) {
+    opcion.addEventListener("click", function() {
+      opciones.forEach(function(item) {
+        item.classList.remove("seleccionado");
+      });
+
+      opcion.classList.add("seleccionado");
+
+      const color = opcion.dataset.color;
+      textoColor.textContent = "Seleccionado: " + color;
+
+      actualizarPedido(color);
+    });
+  });
+
+  const colorInicial = producto.querySelector(
+    ".color-opcion.seleccionado"
+  ).dataset.color;
+
+  actualizarPedido(colorInicial);
+});
+
+    
     let categoriaActual = "todos";
 
     function filtrarProductos() {
